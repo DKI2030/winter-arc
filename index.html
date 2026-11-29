@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90 Days Winter Arc — Personal Growth Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/daily.css" />
+  <link rel="stylesheet" href="css/weekly.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-mark">
+          <i data-lucide="snowflake"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">WINTER ARC</span>
+          <span class="brand-sub">90-DAY PROTOCOL</span>
+        </div>
+        <button class="icon-btn mobile-close-btn" id="closeSidebarBtn" aria-label="Close Sidebar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-label">ANALYTICS & TRACKING</span>
+        <button class="nav-item active" data-tab="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="daily">
+          <i data-lucide="check-square"></i>
+          <span>Daily Chart</span>
+          <span class="nav-badge" id="navDayBadge">D1</span>
+        </button>
+        <button class="nav-item" data-tab="weekly">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Weekly Chart</span>
+        </button>
+        <button class="nav-item" data-tab="ninety">
+          <i data-lucide="grid"></i>
+          <span>90 Days Chart</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-config">
+        <span class="nav-label">PROTOCOL SETTINGS</span>
+        <div class="config-box">
+          <label for="startDateInput">Start Date (Auto D1–D90)</label>
+          <input type="date" id="startDateInput" />
+        </div>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-secondary btn-sm w-full" id="manageTemplateBtn">
+            <i data-lucide="sliders"></i> Default Task Template
+          </button>
+          <button class="btn btn-secondary btn-sm w-full" id="exportCsvBtn">
+            <i data-lucide="file-spreadsheet"></i> Export CSV
+          </button>
+          <button class="btn btn-secondary btn-sm w-full" id="exportJsonBtn">
+            <i data-lucide="download"></i> Backup JSON
+          </button>
+          <label class="btn btn-secondary btn-sm w-full file-label">
+            <i data-lucide="upload"></i> Restore JSON
+            <input type="file" id="importJsonInput" accept=".json" hidden />
+          </label>
+          <button class="btn btn-secondary btn-sm w-full" id="logoutBtn">
+            <i data-lucide="log-out"></i> Log Out
+          </button>
+          <button class="btn btn-danger-ghost btn-sm w-full" id="resetAllBtn">
+            <i data-lucide="rotate-ccw"></i> Reset Protocol
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Open Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h1 class="page-title" id="topbarTitle">Executive Dashboard</h1>
+            <p class="page-subtitle" id="topbarSubtitle">Real-time 90-day personal growth telemetry</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="pill-indicator">
+            <span class="dot-live"></span>
+            <span id="topbarDateRange">90-Day Cycle</span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="quickAddTaskTopBtn">
+            <i data-lucide="plus"></i> Add Daily Task
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section class="view-section active" id="view-dashboard">
+        <div class="kpi-grid" id="dashboardKpiGrid"></div>
+
+        <div class="section-header">
+          <div>
+            <h2>Five Pillars Telemetry</h2>
+            <p>Live completion rates and first-half vs. second-half momentum across your custom tasks</p>
+          </div>
+        </div>
+        <div class="pillars-analytics-grid" id="dashboardPillarsGrid"></div>
+
+        <div class="section-header">
+          <div>
+            <h2>Monthly Growth Analysis (30-Day Phases)</h2>
+            <p>Month 1 (D1–D30), Month 2 (D31–D60), and Month 3 (D61–D90) comparative trajectory</p>
+          </div>
+        </div>
+        <div class="monthly-cards-grid" id="monthlyCardsGrid"></div>
+
+        <div class="charts-two-col">
+          <div class="glass-card chart-card">
+            <div class="card-head">
+              <h3>Month-to-Month Pillar Comparison</h3>
+              <span class="badge-muted">M1 vs M2 vs M3</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="monthlyComparisonChart"></canvas>
+            </div>
+          </div>
+          <div class="glass-card chart-card">
+            <div class="card-head">
+              <h3>13-Week Execution Velocity</h3>
+              <span class="badge-muted">Weekly % Trend</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="weeklyVelocityChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h2>Automated Performance Insights</h2>
+            <p>Calculated dynamically from your logged daily tasks</p>
+          </div>
+        </div>
+        <div class="insights-grid" id="dashboardInsightsGrid"></div>
+      </section>
+
+      <!-- VIEW 2: DAILY CHART -->
+      <section class="view-section" id="view-daily">
+        <div class="glass-card daily-header-card">
+          <div class="daily-nav-controls">
+            <button class="icon-btn" id="prevDayBtn" title="Previous Day">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <div class="day-selector-group">
+              <select id="daySelectDropdown" class="select-control"></select>
+              <span class="day-meta-chip" id="dailyWeekBadge">Week 1</span>
+              <span class="day-meta-chip" id="dailyDateLabel">2026-11-26</span>
+              <div class="inline-start-date">
+                <label for="dailyStartDateInput">Start Date:</label>
+                <input type="date" id="dailyStartDateInput" class="date-inline-input" />
+              </div>
+            </div>
+            <button class="icon-btn" id="nextDayBtn" title="Next Day">
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+
+          <div class="daily-header-actions">
+            <button class="btn btn-secondary btn-sm" id="copyPrevDayTasksBtn" title="Copy tasks from previous day">
+              <i data-lucide="copy"></i> Copy Previous Day
+            </button>
+            <button class="btn btn-primary btn-sm" id="openAddTaskModalBtn">
+              <i data-lucide="plus"></i> + Add Custom Task
+            </button>
+          </div>
+
+          <div class="daily-score-ring-wrap">
+            <svg class="progress-ring" width="76" height="76">
+              <circle class="progress-ring__bg" stroke-width="6" fill="transparent" r="31" cx="38" cy="38" />
+              <circle class="progress-ring__circle" id="dailyRingCircle" stroke-width="6" fill="transparent" r="31" cx="38" cy="38" />
+            </svg>
+            <div class="ring-label">
+              <span id="dailyScorePercent">0%</span>
+              <small id="dailyTaskFraction">0/0</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-protocol-banner" id="emptyDayBanner" style="display:none;">
+          <div class="banner-icon"><i data-lucide="sparkles"></i></div>
+          <div class="banner-body">
+            <h3>No tasks set for <span id="emptyBannerDayLabel">Day 1</span> yet</h3>
+            <p>All default tasks have been cleared so you can build your own protocol. Add tasks to any pillar below, set them across all 90 days, or copy from another day.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="bannerAddTaskBtn">
+            <i data-lucide="plus"></i> Set My Tasks
+          </button>
+        </div>
+
+        <div class="daily-pillars-grid" id="dailyPillarsContainer"></div>
+
+        <div class="glass-card daily-notes-card">
+          <div class="card-head">
+            <h3><i data-lucide="notebook-pen"></i> Daily Reflection & Execution Notes</h3>
+            <span class="save-status" id="noteSaveStatus">Auto-saved</span>
+          </div>
+          <textarea id="dailyNotesInput" rows="3" placeholder="Log wins, blockers, energy levels, or key takeaways for this day..."></textarea>
+        </div>
+      </section>
+
+      <!-- VIEW 3: WEEKLY CHART -->
+      <section class="view-section" id="view-weekly">
+        <div class="glass-card weekly-header-card">
+          <div class="weekly-nav">
+            <button class="icon-btn" id="prevWeekBtn"><i data-lucide="chevron-left"></i></button>
+            <div>
+              <select id="weekSelectDropdown" class="select-control"></select>
+              <p class="muted-small" id="weekDateSpan">Days 1–7</p>
+            </div>
+            <button class="icon-btn" id="nextWeekBtn"><i data-lucide="chevron-right"></i></button>
+          </div>
+
+          <div class="weekly-summary-pills" id="weeklySummaryPills"></div>
+
+          <button class="btn btn-secondary btn-sm" id="copyWeeklyReportBtn">
+            <i data-lucide="clipboard-copy"></i> Copy Weekly Report
+          </button>
+        </div>
+
+        <div class="charts-two-col">
+          <div class="glass-card chart-card">
+            <div class="card-head">
+              <h3>Selected Week: Five Pillar Breakdown</h3>
+              <span class="badge-muted" id="weeklyChartBadge">Week 1</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="weeklyPillarBarChart"></canvas>
+            </div>
+          </div>
+          <div class="glass-card chart-card">
+            <div class="card-head">
+              <h3>All 13 Weeks Overall Completion</h3>
+              <span class="badge-muted">W1 – W13</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="allWeeksComparisonChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <h3>Day-by-Day Weekly Breakdown</h3>
+            <span class="badge-muted">Click any row to edit day</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="weeklyBreakdownTable">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Date</th>
+                  <th>Communication</th>
+                  <th>Physical</th>
+                  <th>Mental Control</th>
+                  <th>Strength</th>
+                  <th>Skills</th>
+                  <th>Daily Score</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: 90 DAYS CHART -->
+      <section class="view-section" id="view-ninety">
+        <div class="glass-card ninety-controls-card">
+          <div class="legend-group">
+            <span class="legend-item"><i class="dot green"></i> Excellent (80–100%)</span>
+            <span class="legend-item"><i class="dot blue"></i> Good (50–79%)</span>
+            <span class="legend-item"><i class="dot yellow"></i> Partial (25–49%)</span>
+            <span class="legend-item"><i class="dot red"></i> Low (1–24%)</span>
+            <span class="legend-item"><i class="dot gray"></i> Not Started (0%)</span>
+          </div>
+          <div class="filter-group" id="ninetyFilterGroup">
+            <button class="filter-chip active" data-filter="all">All 90 Days</button>
+            <button class="filter-chip" data-filter="green">Excellent</button>
+            <button class="filter-chip" data-filter="blue">Good</button>
+            <button class="filter-chip" data-filter="yellow">Partial</button>
+            <button class="filter-chip" data-filter="red">Low</button>
+            <button class="filter-chip" data-filter="gray">Not Started</button>
+          </div>
+        </div>
+
+        <div class="glass-card chart-card mb-20">
+          <div class="card-head">
+            <h3>90-Day Cumulative Progress Trajectory</h3>
+            <span class="badge-muted">D1 to D90 Completion %</span>
+          </div>
+          <div class="chart-wrapper chart-wrapper-sm">
+            <canvas id="ninetyDayLineChart"></canvas>
+          </div>
+        </div>
+
+        <div class="ninety-grid" id="ninetyDaysGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / SET CUSTOM TASK -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="taskModalTitle">Add Custom Task</h3>
+        <button class="icon-btn" id="closeTaskModalBtn"><i data-lucide="x"></i></button>
+      </div>
+      <form id="taskForm" class="modal-body">
+        <div class="form-group">
+          <label for="taskPillarSelect">Select Growth Pillar</label>
+          <select id="taskPillarSelect" class="select-control w-full" required>
+            <option value="communication">Pillar 1 — Communication</option>
+            <option value="physical">Pillar 2 — Physical</option>
+            <option value="mental">Pillar 3 — Mental Control</option>
+            <option value="strength">Pillar 4 — Strength</option>
+            <option value="skills">Pillar 5 — Skills</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="taskTitleInput">Task Title</label>
+          <input type="text" id="taskTitleInput" class="text-control w-full" placeholder="e.g., Read 15 pages, 40 Push-ups, Python Module 2..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="taskTargetInput">Target / Sub-note (Optional)</label>
+          <input type="text" id="taskTargetInput" class="text-control w-full" placeholder="e.g., 30 mins, 3 sets, or 3-6-9 reps" />
+        </div>
+
+        <div class="form-group" id="taskScopeGroup">
+          <label for="taskScopeSelect">Apply To</label>
+          <select id="taskScopeSelect" class="select-control w-full">
+            <option value="single">Only Current Day (<span id="modalCurrentDayText">D1</span>)</option>
+            <option value="forward">Current Day through Day 90 (All Remaining Days)</option>
+            <option value="all90">All 90 Days (D1 – D90)</option>
+          </select>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelTaskModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DEFAULT TEMPLATE MANAGER -->
+  <div class="modal-backdrop" id="templateModal">
+    <div class="modal-box modal-box-lg">
+      <div class="modal-head">
+        <h3>Default Daily Task Routine Builder</h3>
+        <button class="icon-btn" id="closeTemplateModalBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-small mb-16">
+          Define your standard daily tasks here. Currently, default tasks are empty so you have full control. Add tasks to your default routine and apply them across all 90 days whenever you're ready.
+        </p>
+        <div id="templatePillarsList" class="template-pillars-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="closeTemplateFooterBtn">Close</button>
+        <button type="button" class="btn btn-primary" id="applyTemplateAllDaysBtn">
+          <i data-lucide="check-circle"></i> Apply Routine to All 90 Days
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DAY INSPECTOR (FROM 90-DAY GRID) -->
+  <div class="modal-backdrop" id="dayInspectorModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="inspectorTitle">Day 1 Overview</h3>
+        <button class="icon-btn" id="closeInspectorBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="inspectorBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="closeInspectorFooterBtn">Close</button>
+        <button type="button" class="btn btn-primary" id="jumpToDailyEditorBtn">Open in Daily Chart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BULK / SINGLE TASK DELETE -->
+  <div class="modal-backdrop" id="deleteTaskModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Delete Task</h3>
+        <button class="icon-btn" id="closeDeleteModalBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-small mb-16">Task: <strong id="deleteTaskTitleLabel" style="color:#F8FAFC;"></strong></p>
+        <div class="form-group">
+          <label for="deleteScopeSelect">Where should this task be deleted from?</label>
+          <select id="deleteScopeSelect" class="select-control w-full">
+            <option value="single">Only Current Day (<span id="deleteCurrentDayText">D1</span>)</option>
+            <option value="forward">Current Day through Day 90 (All Remaining Days)</option>
+            <option value="all90" selected>All 90 Days (D1 – D90)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteModalBtn">Cancel</button>
+        <button type="button" class="btn btn-danger-ghost" id="confirmDeleteTaskBtn" style="background:rgba(239,68,68,0.2);border-color:#EF4444;color:#FCA5A5;">
+          <i data-lucide="trash-2"></i> Delete Task
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/daily.js"></script>
+  <script src="js/weekly.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

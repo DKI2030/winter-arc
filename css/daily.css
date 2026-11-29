@@ -1,0 +1,390 @@
+.daily-header-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.daily-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-selector-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.day-meta-chip {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--bg-card-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--secondary);
+}
+
+.daily-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.daily-score-ring-wrap {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring__bg {
+  stroke: var(--bg-card-secondary);
+}
+
+.progress-ring__circle {
+  stroke: var(--secondary);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.ring-label {
+  position: absolute;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.ring-label span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.ring-label small {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.empty-protocol-banner {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(20, 184, 166, 0.1));
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.banner-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.2);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.banner-body {
+  flex: 1;
+}
+
+.banner-body h3 {
+  font-size: 0.98rem;
+  margin-bottom: 3px;
+}
+
+.banner-body p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.daily-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.pillar-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pillar-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pillar-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pillar-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+.pillar-title-wrap h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.pillar-count-badge {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--bg-card-secondary);
+  color: var(--secondary);
+}
+
+.pillar-inline-add {
+  display: flex;
+  gap: 8px;
+}
+
+.pillar-inline-add input {
+  flex: 1;
+  background: var(--bg-card-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+
+.pillar-inline-add input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty-pillar-slot {
+  padding: 16px 12px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-subtle);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.task-item {
+  background: var(--bg-card-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.18s ease, opacity 0.18s ease;
+}
+
+.task-item.status-completed {
+  border-color: rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.07);
+}
+
+.task-item.status-rest, .task-item.status-unscheduled {
+  opacity: 0.65;
+  border-style: dashed;
+}
+
+.task-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--primary);
+  background: transparent;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.task-item.status-completed .task-checkbox {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.task-text-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  font-size: 0.86rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.task-item.status-completed .task-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-target {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.task-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.state-pill-btn {
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  background: rgba(8, 13, 24, 0.55);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.state-pill-btn.active {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.task-mini-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.task-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+}
+
+.task-mini-btn.del:hover {
+  color: var(--danger);
+}
+
+.daily-notes-card textarea {
+  width: 100%;
+  background: var(--bg-card-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  padding: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  resize: vertical;
+}
+
+.daily-notes-card textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.save-status {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--success);
+}
+
+.template-pillars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.template-pillar-box {
+  background: var(--bg-card-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.template-pillar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.template-task-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.template-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+}
+
+.template-chip button {
+  background: none;
+  border: none;
+  color: #FCA5A5;
+  cursor: pointer;
+  font-weight: 700;
+}
