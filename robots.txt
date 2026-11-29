@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-WINTER-ARC-DOMAIN/sitemap.xml
+Sitemap: https://winter-arc-six-inky.vercel.app/sitemap.xml
